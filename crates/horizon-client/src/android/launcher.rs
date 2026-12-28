@@ -1704,7 +1704,7 @@ impl Launcher {
             return Ok(());
         }
         let window = Arc::new(
-            events.create_window(Window::default_attributes().with_title("Volt Plus"))?,
+            events.create_window(Window::default_attributes().with_title("LP Launcher"))?,
         );
         if let Err(err) = crate::display::prepare(&window) {
             log::warn!("Deferring initial render size preparation: {err}");

@@ -3927,7 +3927,7 @@ fn wordmark(atlas: &HudAtlas, batch: &mut HudBatch) {
         cx,
         sub_y,
         BOOT_LOG,
-        "Volt Launcher Plus",
+        "LP Launcher",
     );
 
     // Symmetrical centered startup progress bar below the tagline
