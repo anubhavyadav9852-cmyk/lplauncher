@@ -52,7 +52,7 @@ pub const WALLPAPERS: [Wallpaper; 39] = [
     Wallpaper { name: "Aurora night cabin", filename: "aurora.mp4", size: 8_272_647, sha256: "1785dbd85c19788dacdec03f0bc2f82656b4e66e90a071e7fbc97fcc39479d5a", resolution: "4K", width: 3840, height: 2160 },
     Wallpaper { name: "Cherry sunrise valley", filename: "cherry-sunrise.mp4", size: 5_930_493, sha256: "e87d9e48adebd0f5624255a9aecb6c78285fa85971b61a617135b48992f88f7e", resolution: "4K", width: 3840, height: 2160 },
     Wallpaper { name: "Minecraft Earth", filename: "earth.mp4", size: 14_365_508, sha256: "4253f906602eccad70b74f7db4c3bfb63e5a2e8c8d6a3082a307aadd308f11ad", resolution: "4K", width: 3840, height: 2160 },
-    Wallpaper { name: "Peaceful greenhouse", filename: "greenhouse.mp4", size: 11_862_687, sha256: "95e479d8e9428630a8245e6371bcf810ba15e65ae4340047a893572a7f6a0d15", resolution: "1080p", width: 1920, height: 1080 },
+    Wallpaper { name: "LP Sunset", filename: "greenhouse.mp4", size: 208578, sha256: "eb6a46371284f2f0a4aa33e25c0738968752a5b991e5e4c4afc0c6d27c15cd0e", resolution: "1080p", width: 1920, height: 1080 },
     Wallpaper { name: "Sakura blossom house", filename: "sakura-house.mp4", size: 9_270_425, sha256: "ed7f53d57cb874725b870a8f571d30fb20e1b9047a51fe2bce3b254293bd285e", resolution: "1080p", width: 1920, height: 1080 },
     Wallpaper { name: "Sunset Shader", filename: "sunset-shader.mp4", size: 466_716, sha256: "e9963a05ced0c8961461a4e3632eddae941fd90102c7d649e06740d342706370", resolution: "540p", width: 960, height: 540 },
     Wallpaper { name: "Sakura Forest", filename: "sakura-forest.mp4", size: 1_488_165, sha256: "ed914bc976e92e90474c67bc27283a0e49bcbbdaf2aea0b62693bbd05cb0e3df", resolution: "540p", width: 960, height: 540 },

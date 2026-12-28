@@ -331,7 +331,7 @@ pub const LIGHT: Palette = Palette {
     ink_soft: 0x3b3e49,
     muted: 0x646875,
     // Volt Plus: the copper accent the launcher dashboard and Control Hub use.
-    accent: 0x8c5a33,
+    accent: 0x1d5fbf,
     on_accent: 0xffffff,
     danger: 0xb4372a,
     success: 0x1d7a48,
@@ -349,8 +349,8 @@ pub const DARK: Palette = Palette {
     muted: 0x8b8f9c,
     // Volt Plus: copper in place of the violet accent, so the in-game options,
     // sliders, focus rings and key picker match the Control Hub.
-    accent: 0xc98b57,
-    on_accent: 0x190f08,
+    accent: 0x60a5fa,
+    on_accent: 0x06101f,
     danger: 0xf07a68,
     success: 0x45c27a,
     dark: true,
@@ -365,41 +365,41 @@ pub const DARK: Palette = Palette {
 /// world colour still reads through the translucent plates.
 pub mod warm {
     /// The window behind everything.
-    pub const PAGE: u32 = 0x14100d;
+    pub const PAGE: u32 = 0x0d1014;
     /// Behind the page, for scrims and shadows.
-    pub const DEEP: u32 = 0x0d0a08;
+    pub const DEEP: u32 = 0x080a0d;
     /// Panels and rows.
-    pub const SURFACE: u32 = 0x1e1712;
+    pub const SURFACE: u32 = 0x12171e;
     /// A panel sunk below [`SURFACE`] (sidebars, the seat of the hub).
-    pub const SURFACE_DIM: u32 = 0x191310;
+    pub const SURFACE_DIM: u32 = 0x101419;
     /// A panel lifted above [`SURFACE`] (headers, hovered rows).
-    pub const SURFACE_BRIGHT: u32 = 0x2a201a;
+    pub const SURFACE_BRIGHT: u32 = 0x1a212a;
     /// A selected row, the open tab.
-    pub const SELECTED: u32 = 0x3a2a1e;
+    pub const SELECTED: u32 = 0x1e2a3a;
     /// Cards on a panel.
-    pub const CARD: u32 = 0x241c16;
+    pub const CARD: u32 = 0x161c24;
     /// One-pixel rules, panel outlines.
-    pub const BORDER: u32 = 0x3a2c21;
+    pub const BORDER: u32 = 0x212b3a;
     /// The outline of a focused or selected plate.
-    pub const BORDER_STRONG: u32 = 0x58402e;
+    pub const BORDER_STRONG: u32 = 0x2e4058;
     /// The copper accent: rules, active tabs, slider fills, focus rings.
-    pub const ACCENT: u32 = 0xc98b57;
+    pub const ACCENT: u32 = 0x5786c9;
     /// The accent's bright edge, for text on dark plates.
-    pub const ACCENT_HI: u32 = 0xe7b183;
+    pub const ACCENT_HI: u32 = 0x83ade7;
     /// The accent in shadow, for gradients and pressed fills.
-    pub const ACCENT_DEEP: u32 = 0x8c5a33;
+    pub const ACCENT_DEEP: u32 = 0x33588c;
     /// Text and icons on [`ACCENT`].
-    pub const ON_ACCENT: u32 = 0x190f08;
+    pub const ON_ACCENT: u32 = 0x080f19;
     /// Primary text on the browns.
-    pub const TEXT: u32 = 0xf2e6d8;
+    pub const TEXT: u32 = 0xd8e3f2;
     /// Secondary text, captions, values that are not edited.
-    pub const TEXT_MUTED: u32 = 0xb7a08c;
+    pub const TEXT_MUTED: u32 = 0x8c9eb7;
     /// Recording, destructive actions, errors.
     pub const DANGER: u32 = 0xe07462;
     /// Saved, supported, on.
     pub const SUCCESS: u32 = 0x86c79a;
     /// A hairline between groups of rows, thinner than a panel outline.
-    pub const RULE: u32 = 0x2e231b;
+    pub const RULE: u32 = 0x1b232e;
 }
 
 /// The launcher's and the website's blocky look ("Blocks" in `docs/design-system.md`): stone-dark

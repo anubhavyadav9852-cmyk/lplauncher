@@ -4017,8 +4017,8 @@ pub fn wrapping_lines(ui: &Ui, face: Face, size: f32, text: &str, max_w: f32) ->
 #[serde(rename_all = "kebab-case")]
 pub enum ThemePreset {
     ObsidianViolet,
-    CyberCyan,
     #[default]
+    CyberCyan,
     EmeraldForest,
     CrimsonEmber,
     SolarGold,
@@ -4072,7 +4072,7 @@ impl ThemePreset {
                 0x13111C, 0x1D192B, 0x9A7BFF, 0x161129, 0x1E1638, 0x0E0C16, false,
             ),
             Self::CyberCyan => (
-                0x0C131F, 0x152033, 0x38BDF8, 0x0D1B2E, 0x102942, 0x09101B, false,
+                0x0C131F, 0x152033, 0x60A5FA, 0x0D1B2E, 0x102942, 0x09101B, false,
             ),
             Self::EmeraldForest => (
                 0x0D1714, 0x152620, 0x34D399, 0x0F231C, 0x163329, 0x0A120F, false,
@@ -4229,16 +4229,16 @@ pub struct LauncherThemeConfig {
 impl Default for LauncherThemeConfig {
     fn default() -> Self {
         Self {
-            preset: ThemePreset::EmeraldForest,
+            preset: ThemePreset::CyberCyan,
             appearance: ThemeAppearance::Dark,
             background_mode: BackgroundMode::Solid,
-            custom_bg_hex: "#0D1714".into(),
-            custom_surface_hex: "#152620".into(),
-            custom_accent_hex: "#34D399".into(),
+            custom_bg_hex: "#0C131F".into(),
+            custom_surface_hex: "#152033".into(),
+            custom_accent_hex: "#60A5FA".into(),
             gradient_direction: GradientDirection::DiagonalDown,
-            gradient_start_hex: "#0F231C".into(),
-            gradient_mid_hex: "#163329".into(),
-            gradient_end_hex: "#0A120F".into(),
+            gradient_start_hex: "#0D1B2E".into(),
+            gradient_mid_hex: "#102942".into(),
+            gradient_end_hex: "#09101B".into(),
             gradient_mid_pos: 0.50,
             use_three_stops: true,
             ui_opacity: 1.0,

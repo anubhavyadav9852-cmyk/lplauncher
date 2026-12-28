@@ -1421,17 +1421,19 @@ impl Launcher {
             glass.surface = color::hex(0x151922, scale_a(175, 16));
             glass.surface_dim = color::hex(0x10151c, scale_a(155, 14));
             glass.surface_bright = color::hex(0x3a4251, scale_a(185, 18));
-            glass.surface_selected = color::hex(0xaaa0c8, scale_a(155, 18));
+            glass.surface_selected = color::hex(0x3b82f6, scale_a(155, 18));
             glass.border = color::hex(0xe5dbf5, scale_a(155, 24));
             glass.border_strong = color::hex(0xfaf5ff, scale_a(205, 42));
-            glass.accent = color::hex(0xc7b9df, fg_a);
+            glass.accent = color::hex(0x60a5fa, fg_a);
             glass.accent_soft = color::hex(0xaaa0c8, scale_a(130, 14));
-            glass.on_accent = color::hex(0x181321, fg_a);
-            glass.accent_text = color::hex(0xeee6ff, fg_a);
+            glass.on_accent = color::hex(0x06101f, fg_a);
+            glass.accent_text = color::hex(0xdbeafe, fg_a);
             glass.text_primary = color::hex(0xffffff, fg_a);
             glass.text_muted = color::hex(0xd9d3e5, fg_a);
-            if let Some([r, g, b]) = self.wallpaper_color {
-                let [ar, ag, ab] = self.wallpaper_accent.unwrap_or([r, g, b]);
+            if self.wallpaper_color.is_some() {
+                // LP Launcher keeps a blue theme over any wallpaper.
+                let [r, g, b] = [30u8, 58, 110];
+                let [ar, ag, ab] = [59u8, 130, 246];
                 let rgb = |r: u8, g: u8, b: u8| {
                     (u32::from(r) << 16) | (u32::from(g) << 8) | u32::from(b)
                 };
@@ -11703,7 +11705,7 @@ impl Launcher {
                 .into();
             }
             Some(Action::Discord) => {
-                self.catalog.status = if crate::platform::open_url("https://discord.gg/pSVVJ7PbrJ")
+                self.catalog.status = if crate::platform::open_url("https://discord.gg/HnnSdXjS3d")
                 {
                     "Discord opened in browser."
                 } else {
@@ -12309,7 +12311,7 @@ impl Launcher {
                     self.wallpaper_color = None;
                     self.wallpaper_accent = None;
                 }
-                self.wallpaper_status = "Peaceful greenhouse selected".into();
+                self.wallpaper_status = "LP Sunset selected".into();
                 self.start_wallpaper();
             }
             Some(Action::UploadCustomWallpaper) => {
