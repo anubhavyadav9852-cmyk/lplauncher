@@ -314,7 +314,7 @@ pub fn load_or_fetch_preview(
         ];
         let agent = ureq::AgentBuilder::new()
             .resolver(PreferIpv4Resolver)
-            .user_agent("VoltPlus-Android/1.0")
+            .user_agent("LPLauncher-Android/1.0")
             .timeout_connect(Duration::from_secs(6))
             .timeout_read(Duration::from_secs(10))
             .build();
@@ -408,7 +408,7 @@ pub fn download(home: &Path, index: usize) -> Result<String, String> {
     ];
     let agent = ureq::AgentBuilder::new()
         .resolver(PreferIpv4Resolver)
-        .user_agent("VoltPlus-Android/1.2.3")
+        .user_agent("LPLauncher-Android/1.2.3")
         .timeout_connect(Duration::from_secs(20))
         .timeout_read(Duration::from_secs(120))
         .build();

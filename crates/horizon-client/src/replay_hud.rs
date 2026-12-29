@@ -521,7 +521,7 @@ impl TouchUi {
         let fly_r = [38.0, lay.fly_minus[1], 48.0, lay.fly_minus[3]];
         ui.rounded(fly_r[0], fly_r[1], fly_r[2], fly_r[3], 6.0, rgba(16, 18, 28, 195));
         ui.centered_fit(Face::Medium, 8.6, fly_r, REPLAY_TEXT, &format!("Spd {:.0}", snap.fly_speed));
-        pill(&mut ui, lay.fly_plus, false, false, "V+");
+        pill(&mut ui, lay.fly_plus, false, false, "LP");
 
         // Virtual Free-Cam Fly Thumbstick + Ascend/Descend
         let [cx, cy] = lay.fly_pad_center;
@@ -682,7 +682,7 @@ impl TouchUi {
             ui.rounded(mr[0], mr[1], mr[2], mr[3], 14.0, rgba(16, 18, 28, 242));
             ui.border(mr[0], mr[1], mr[2], mr[3], 14.0, REPLAY_ACCENT);
             ui.text(Face::SemiBold, 11.2, mr[0] + 14.0, mr[1] + 12.0, REPLAY_TEXT, "Export Camera Path to MP4");
-            ui.text(Face::Regular, 8.4, mr[0] + 14.0, mr[1] + 29.0, REPLAY_MUTED, "Deterministic offline H.264 render saved to Movies/VoltPlus Replays");
+            ui.text(Face::Regular, 8.4, mr[0] + 14.0, mr[1] + 29.0, REPLAY_MUTED, "Deterministic offline H.264 render saved to Movies/LPLauncher Replays");
             ui.text(Face::SemiBold, 8.2, mr[0] + 14.0, mr[1] + 42.0, REPLAY_MUTED, "RESOLUTION");
             for (i, (lbl, _, _)) in EXPORT_RESOLUTIONS.iter().enumerate() {
                 pill(&mut ui, lay.modal_res[i], self.replay_export_res_idx == i, false, lbl);

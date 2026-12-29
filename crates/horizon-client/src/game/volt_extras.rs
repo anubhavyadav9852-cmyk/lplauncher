@@ -1042,7 +1042,7 @@ impl Game<'_> {
             if cfg.show_chat_feed {
                 self.ui.chat.add(
                     &self.gui.atlas,
-                    Text::literal(format!("[Volt+] {who} popped a Totem of Undying!")),
+                    Text::literal(format!("[LP] {who} popped a Totem of Undying!")),
                     None,
                     ChatSource::Client,
                     self.ticks,

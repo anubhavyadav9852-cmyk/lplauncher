@@ -148,6 +148,7 @@ pub(super) struct Wardrobe {
     anim_origin: std::time::Instant,
     last_anim_frame: usize,
     last_wavey_step: std::time::Instant,
+    last_idle_step: std::time::Instant,
     pub tab_changed_at: Option<std::time::Instant>,
     pub selection_changed_at: Option<std::time::Instant>,
 }
@@ -193,6 +194,7 @@ impl Wardrobe {
             anim_origin: now,
             last_anim_frame: 0,
             last_wavey_step: now,
+            last_idle_step: now,
             tab_changed_at: None,
             selection_changed_at: None,
         };
@@ -849,7 +851,14 @@ impl Wardrobe {
             skin,
             cape,
             model: self.preview_model,
-            camera: self.camera,
+            camera: {
+                // Sway gently from side to side while nobody is dragging.
+                let mut camera = self.camera;
+                if !dragging {
+                    camera.yaw += (anim_t * 1.2).sin() * 18.0;
+                }
+                camera
+            },
             size,
             generation: self.appearance_generation,
             wavey: self.library.wavey_capes,
@@ -924,11 +933,19 @@ impl Wardrobe {
                 self.queue_camera_render();
             }
         }
+        let idle = !horizon_client::ui_theme::motion::reduced_motion()
+            && !horizon_client::ui_theme::motion::launcher_animations_disabled();
+        let idle_t = self.anim_origin.elapsed().as_secs_f32();
+        if idle && self.fingers.is_empty() && self.last_idle_step.elapsed().as_millis() >= 50 {
+            self.last_idle_step = std::time::Instant::now();
+            self.queue_camera_render();
+        }
         self.rect = rect;
         let [x, y, w, h] = rect;
         let scale = (w / 160.0).min(h / 200.0);
+        let bob = if idle { (idle_t * 2.2).sin() * 3.0 * scale } else { 0.0 };
         let ox = x + (w - 160.0 * scale) * 0.5;
-        let oy = y + (h - 200.0 * scale) * 0.5;
+        let oy = y + (h - 200.0 * scale) * 0.5 + bob;
         ui.rounded(x + w * 0.23, y + h * 0.91, w * 0.54, 6.0, 3.0,
             horizon_client::hud::rgba(8, 10, 20, 100));
         if !ui.scene_avatar(self.bitmap.width(), self.bitmap.height(), self.bitmap.as_raw(), self.bitmap_revision,

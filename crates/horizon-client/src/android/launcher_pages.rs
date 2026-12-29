@@ -692,6 +692,22 @@ pub(super) enum Action {
     MusicToggleDisableVanilla,
 }
 
+/// A thin strip of slowly moving rainbow light.
+fn rainbow_line(ui: &mut Ui, x: f32, y: f32, w: f32, h: f32) {
+    const PARTS: usize = 36;
+    let shift = horizon_client::ui_theme::motion::ambient_time() * 0.12;
+    let step = w / PARTS as f32;
+    for i in 0..PARTS {
+        let hue = (i as f32 / PARTS as f32 + shift).fract() * 6.0;
+        let channel = |offset: f32| {
+            let k = (offset + hue) % 6.0;
+            (255.0 - 165.0 * k.min(4.0 - k).clamp(0.0, 1.0)) as u8
+        };
+        ui.rounded(x + i as f32 * step, y, step + 0.5, h, 0.0,
+            horizon_client::hud::rgba(channel(5.0), channel(3.0), channel(1.0), 235));
+    }
+}
+
 pub(super) fn button(
     ui: &mut Ui,
     targets: &mut Vec<([f32; 4], Action)>,
@@ -701,7 +717,7 @@ pub(super) fn button(
     accent: bool,
 ) {
     let [x, y, w, h] = rect;
-    let radius = (h * 0.22).clamp(6.0, 10.0);
+    let radius = (h * 0.32).clamp(8.0, 14.0);
     ui.rounded(
         x,
         y,
@@ -711,7 +727,7 @@ pub(super) fn button(
         if accent {
             my3_accent()
         } else {
-            my3_surface_high()
+            color::with_alpha(my3_surface_high(), 0.68)
         },
     );
     if !accent {
@@ -1975,8 +1991,9 @@ impl Launcher {
         ui.set_stagger_transition((reveal * 3.0).min(1.0), 0.0, 0.0);
         ui.rounded(12.0, 8.0, 198.0, 40.0, 20.0, my3_surface());
         ui.border(12.0, 8.0, 198.0, 40.0, 20.0, my3_border());
-        ui.text(Face::SemiBold, 19.0, 24.0, 14.0, my3_text(), "V+");
-        ui.text(Face::SemiBold, 12.5, 55.0, 11.0, my3_text(), "Volt launcher plus");
+        rainbow_line(&mut ui, 32.0, 46.0, 158.0, 2.0);
+        ui.text(Face::SemiBold, 19.0, 24.0, 14.0, my3_text(), "LP");
+        ui.text(Face::SemiBold, 12.5, 55.0, 11.0, my3_text(), "LP Launcher");
         ui.text(Face::Regular, 9.0, 55.0, 28.0, my3_muted(), &format!("Android {}", crate::backend::VERSION));
         let account_rect = [12.0, 54.0, 100.0, 36.0];
         ui.rounded(account_rect[0], account_rect[1], account_rect[2], account_rect[3], 18.0, my3_surface());
@@ -2127,6 +2144,7 @@ impl Launcher {
         ui.set_stagger_transition(((reveal - 0.16) * 4.0).clamp(0.0, 1.0), 0.0, 0.0);
         ui.rounded(nav_x, nav_y, nav_w, nav_h, 21.0, my3_surface());
         ui.stroke_rounded(nav_x, nav_y, nav_w, nav_h, 21.0, 1.0, my3_border());
+        rainbow_line(&mut ui, nav_x + 21.0, nav_y, nav_w - 42.0, 2.0);
         ui.rounded(self.anim.nav_pill_y + 3.0, nav_y + 3.0, nav_step - 6.0, nav_h - 6.0,
             18.0, my3_nav_active());
         for (i, (item, is_disc, label)) in nav_pages.iter().enumerate() {
@@ -2302,7 +2320,7 @@ impl Launcher {
                         10.0,
                         [pill_rect[0] + 10.0, pill_rect[1], pill_rect[2] - 20.0, pill_rect[3]],
                         my3_text(),
-                        "Base runtime on for mixin mods · Return to Volt UI",
+                        "Base runtime on for mixin mods · Return to LP UI",
                     );
                     self.targets.push((pill_rect, Action::ClearStockRuntime));
                 } else if !pending_mixins.is_empty() && !is_launching {
@@ -2327,6 +2345,7 @@ impl Launcher {
                 ui.stroke_rounded(play_rect[0], play_rect[1], play_rect[2], play_rect[3], 20.0, 1.2, my3_border());
                 ui.icon(Icon::Play, play_rect[0] + 16.0, play_rect[1] + 12.0, 16.0, my3_text());
                 ui.centered_fit(Face::SemiBold, 14.0, [play_rect[0] + 28.0, play_rect[1], play_rect[2] - 36.0, play_rect[3]], my3_text(), label);
+                rainbow_line(&mut ui, play_rect[0] + 20.0, play_rect[1] + play_rect[3] - 3.0, play_rect[2] - 40.0, 3.0);
                 if !is_launching { self.targets.push((play_rect, Action::Play)); }
                 let tl_w = ((left_w - 6.0) * 0.52).max(72.0);
                 let pr_w = (left_w - 6.0 - tl_w).max(66.0);
@@ -4260,7 +4279,7 @@ impl Launcher {
                     Face::Regular,
                     10.4,
                     &format!(
-                        "{} rendered MP4(s)  •  replays/rendered/ & Movies/VoltPlus Replays",
+                        "{} rendered MP4(s)  •  replays/rendered/ & Movies/LPLauncher Replays",
                         self.catalog.rendered_replays.len()
                     ),
                     content_w - 116.0,
@@ -7408,7 +7427,7 @@ impl Launcher {
             title_x,
             head_y + 2.0,
             my3_text(),
-            "Volt Plus Update",
+            "LP Launcher Update",
         );
         let badge_text = format!(
             "v{}  →  v{}",
@@ -8728,7 +8747,7 @@ impl Launcher {
                     ),
                     (
                         "Keep screen from turning off",
-                        "Prevent the display from sleeping while Volt Plus is open",
+                        "Prevent the display from sleeping while LP Launcher is open",
                         SettingControl::Toggle(c.screen.keep_screen_on, Action::KeepScreenOn),
                     ),
                     (
@@ -8902,7 +8921,7 @@ impl Launcher {
                     ),
                     (
                         "Enable Discord Rich Presence",
-                        "Show detailed Volt+ status on Discord (mode, server, dimension, players, biome & health)",
+                        "Show detailed LP status on Discord (mode, server, dimension, players, biome & health)",
                         SettingControl::Toggle(
                             opts.extras.discord_presence,
                             Action::ToggleDiscordPresence,
@@ -9853,8 +9872,8 @@ impl Launcher {
                         ),
                     ),
                     (
-                        "Show V+ Overlay Button",
-                        "Display the floating V+ Control Hub button in menus and when controls are hidden",
+                        "Show LP Overlay Button",
+                        "Display the floating LP Control Hub button in menus and when controls are hidden",
                         SettingControl::Toggle(
                             !touch_cfg.overlay_hidden,
                             Action::ToggleOverlayButton,
@@ -9890,7 +9909,7 @@ impl Launcher {
                 if !horizon_client::touch_ui::INGAME_VOLT_OVERLAY_ENABLED {
                     // The V+ hub (including its in-game recorder page) is hidden for this
                     // diagnostic build, so don't show a settings toggle that cannot take effect.
-                    rows.retain(|(title, _, _)| *title != "Show V+ Overlay Button");
+                    rows.retain(|(title, _, _)| *title != "Show LP Overlay Button");
                 }
 
                 if zalith_studio_available {
@@ -10605,14 +10624,14 @@ impl Launcher {
                     &ui.fit_text(
                         Face::SemiBold,
                         15.5,
-                        &if updates_on { format!("Check for Updates  •  v{installed_ver}") } else { "Volt 1.1.4  •  frozen version".to_owned() },
+                        &if updates_on { format!("Check for Updates  •  v{installed_ver}") } else { "LP 1.1.4  •  frozen version".to_owned() },
                         text_max,
                     ),
                 );
 
                 let (sub_text, sub_color) = match &status {
                     crate::updater::UpdateStatus::Checking => (
-                        "Checking GitHub Releases for the latest Volt Plus update...".to_owned(),
+                        "Checking GitHub Releases for the latest LP Launcher update...".to_owned(),
                         my3_muted(),
                     ),
                     crate::updater::UpdateStatus::Available(info) => (
@@ -10644,7 +10663,7 @@ impl Launcher {
                         my3_accent(),
                     ),
                     crate::updater::UpdateStatus::Downloaded { version, .. } => (
-                        format!("Volt Plus v{version} downloaded — tap Install Now"),
+                        format!("LP Launcher v{version} downloaded — tap Install Now"),
                         my3_accent(),
                     ),
                     crate::updater::UpdateStatus::Error(err) => (
@@ -10865,7 +10884,7 @@ impl Launcher {
                 crate::platform::clear_stock_runtime();
                 self.stock_runtime_cache = None;
                 self.pending_mixins_cache = None;
-                self.catalog.status = "Next launch uses Volt UI (API-only mods stay active).".into();
+                self.catalog.status = "Next launch uses LP UI (API-only mods stay active).".into();
             }
             Some(Action::ConfirmCompatRuntime) => {
                 let game_home = self.catalog.config.game_home(&self.home);
@@ -11594,19 +11613,19 @@ impl Launcher {
             Some(Action::GameFiles) => {
                 self.catalog.status = if crate::platform::open_documents(crate::document_store::ROOT) {
                     "Game files opened. Worlds, mods, packs, shaders, screenshots and reports are available here."
-                } else { "Open system Files > Volt Plus." }.into();
+                } else { "Open system Files > LP Launcher." }.into();
             }
             Some(Action::ScreenshotFiles) => {
                 let id = crate::document_store::folder_id(self.catalog.config.profile, "screenshots");
                 self.catalog.status = if crate::platform::open_documents(&id) {
                     "Screenshots directory opened in Android Files."
-                } else { "Open system Files > Volt Plus > Screenshots." }.into();
+                } else { "Open system Files > LP Launcher > Screenshots." }.into();
             }
             Some(Action::WorldFiles) => {
                 let id = crate::document_store::folder_id(self.catalog.config.profile, "worlds");
                 self.catalog.status = if crate::platform::open_documents(&id) {
                     "Copy a complete world folder to back up or import. Finish copying before Play; never replace an existing world silently."
-                } else { "Open system Files > Volt Plus > Worlds. Copy complete world folders while the game is closed." }.into();
+                } else { "Open system Files > LP Launcher > Worlds. Copy complete world folders while the game is closed." }.into();
             }
             Some(Action::WorkerLimit) => self.open_chooser(chooser::Kind::WorkerLimit),
             Some(Action::ChooseWorkerLimit(limit)) => {
@@ -12415,14 +12434,14 @@ impl Launcher {
                     self.sync_discord_presence();
                     self.catalog.status = if version.is_legacy() {
                         if was_preparing {
-                            "Old Volt 1.1.4 selected (frozen, never updates). The other version's preparation was stopped; what it downloaded is kept.".into()
+                            "Old LP 1.1.4 selected (frozen, never updates). The other version's preparation was stopped; what it downloaded is kept.".into()
                         } else {
-                            "Old Volt 1.1.4 selected (frozen, never updates).".into()
+                            "Old LP 1.1.4 selected (frozen, never updates).".into()
                         }
                     } else if was_preparing {
-                        "Volt 1.2.3 selected (follows new releases). The other version's preparation was stopped; what it downloaded is kept.".into()
+                        "LP 1.2.3 selected (follows new releases). The other version's preparation was stopped; what it downloaded is kept.".into()
                     } else {
-                        "Volt 1.2.3 selected (follows new releases).".into()
+                        "LP 1.2.3 selected (follows new releases).".into()
                     };
                 }
             }
@@ -12510,7 +12529,7 @@ impl Launcher {
                 self.catalog.status = if crate::platform::open_documents("reports") {
                     "Opened Reports folder in system Files.".into()
                 } else {
-                    "Reports are saved under Volt Plus > Reports.".into()
+                    "Reports are saved under LP Launcher > Reports.".into()
                 };
             }
             Some(Action::ToggleLauncherAnimations) => {
@@ -13210,7 +13229,7 @@ impl Launcher {
                     crate::updater::check_manual_in_background();
                 } else {
                     self.catalog.status =
-                        "Volt 1.1.4 is frozen: it never checks for or installs updates.".into();
+                        "LP 1.1.4 is frozen: it never checks for or installs updates.".into();
                 }
             }
             Some(Action::OpenOwnerGitHub) => {
@@ -14143,7 +14162,7 @@ impl Launcher {
         match step {
             0 => (
                 Icon::HorizonLogo,
-                "Welcome to Volt Launcher Plus",
+                "Welcome to LP Launcher",
                 "Here is a quick interactive tour of every tab and option on your dashboard. Tap anywhere to continue, or tap Skip anytime.",
                 [8.0, 4.0, 206.0, 48.0],
             ),
@@ -14198,7 +14217,7 @@ impl Launcher {
             9 => (
                 Icon::Installed,
                 "Installed & File Manager",
-                "Toggle installed mods, packs, shaders, and bundled Volt+ extras, or manage files directly in the built-in File Manager.",
+                "Toggle installed mods, packs, shaders, and bundled LP extras, or manage files directly in the built-in File Manager.",
                 content_rect,
             ),
             10 => (
@@ -14224,7 +14243,7 @@ impl Launcher {
                 (
                     Icon::Check,
                     "You Are Ready to Play!",
-                    "That covers every tab and option on your Volt+ dashboard. Tap anywhere to close this guide and jump into rust.",
+                    "That covers every tab and option on your LP dashboard. Tap anywhere to close this guide and jump into rust.",
                     [
                         play_rect[0] - 6.0,
                         play_rect[1] - 6.0,

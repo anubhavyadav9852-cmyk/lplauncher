@@ -508,7 +508,7 @@ impl Item {
                 "Sets the game up for headroom while Discord draws over it (voice chat, its overlay): animated textures, backdrop blur and view bobbing off, render distance at most 12. Change them again under Video whenever you like."
             }
             Item::DiscordPresence => {
-                "Shows Playing Volt+ on your Discord profile while Discord runs: the launcher or world, which server you are playing on, game mode, dimension, biome, online players, ping, shaders and time played."
+                "Shows Playing LP on your Discord profile while Discord runs: the launcher or world, which server you are playing on, game mode, dimension, biome, online players, ping, shaders and time played."
             }
             Item::AgentControl => {
                 "Your own AI agent can play this game through horizon-ctl or an MCP client, on this computer only."

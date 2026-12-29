@@ -183,7 +183,7 @@ fn resolve(home: &Path, id: &str) -> io::Result<Document> {
 fn row(home: &Path, id: &str) -> io::Result<Value> {
     if id == ROOT {
         return Ok(
-            json!({"document_id": ROOT, "_display_name": "Volt Plus",
+            json!({"document_id": ROOT, "_display_name": "LP Launcher",
             "mime_type": DIRECTORY, "flags": 8}),
         );
     }
@@ -329,7 +329,7 @@ pub fn call(home: &Path, op: &str, id: &str, arg: &str) -> io::Result<Value> {
     }
     match op {
         "roots" => Ok(json!([{"root_id": ROOT, "document_id": ROOT,
-            "title": "Volt Plus", "flags": 19, "mime_types": "*/*"}])),
+            "title": "LP Launcher", "flags": 19, "mime_types": "*/*"}])),
         "document" => Ok(json!([row(home, id)?])),
         "children" => Ok(json!(children(home, id)?)),
         "child" => Ok(json!(is_child(home, id, arg))),
@@ -782,7 +782,7 @@ fn verify_no_symlinks_in(home: &Path, profile_root: &Path, target: &Path) -> Res
     if target.strip_prefix(profile_root).is_ok() {
         return verify_no_symlinks(profile_root, target);
     }
-    Err("Path escapes the authorized Volt Plus directories.".to_owned())
+    Err("Path escapes the authorized LP Launcher directories.".to_owned())
 }
 
 pub fn resolve_fm_path(home: &Path, profile_root: &Path, rel: &str) -> Result<PathBuf, String> {

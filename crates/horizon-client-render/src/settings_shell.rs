@@ -276,7 +276,7 @@ pub fn mark(batch: &mut HudBatch, atlas: &HudAtlas, cols: &Columns, title: &str,
     // The mark is the accent's tile with the wordmark cut out of it, then the screen's own name
     // under the tile: what the design's rail puts at its top.
     style::fill(batch, atlas, [x, y, 11.0, 11.0], with_alpha(ink::focus(), alpha));
-    let volt = Text::literal("V+");
+    let volt = Text::literal("LP");
     batch.text_styled(atlas, &volt, x + 1.0, y + 2.0, with_alpha(ink::on_accent(), alpha), true);
     let title = Text::literal(fit(atlas, title, cols.rail[2] - 12.0).to_owned());
     batch.text_styled(

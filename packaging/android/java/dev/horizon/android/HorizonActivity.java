@@ -874,11 +874,11 @@ public final class HorizonActivity extends android.app.NativeActivity {
                 new android.app.AlertDialog.Builder(HorizonActivity.this)
                         .setTitle("Base runtime required")
                         .setMessage("These native mods patch engine internals (mixins) and cannot "
-                                + "load inside Volt UI: " + mixins + ".\n\n"
+                                + "load inside LP UI: " + mixins + ".\n\n"
                                 + "Switching temporarily runs the unmodified base v0.9.1 runtime "
-                                + "without Volt UI or fixes. Tap Return to Volt UI at any time to "
+                                + "without LP UI or fixes. Tap Return to LP UI at any time to "
                                 + "switch back while keeping API-only mods active.")
-                        .setNegativeButton("Stay in Volt UI", null)
+                        .setNegativeButton("Stay in LP UI", null)
                         .setPositiveButton("Use base runtime",
                                 new android.content.DialogInterface.OnClickListener() {
                                     @Override

@@ -509,7 +509,7 @@ pub fn check_for_update() -> Result<Option<ReleaseInfo>, String> {
         .build();
     match agent
         .get(&url)
-        .set("User-Agent", &format!("VoltPlus-Android/{installed_ver}"))
+        .set("User-Agent", &format!("LPLauncher-Android/{installed_ver}"))
         .set("Accept", "application/vnd.github.v3+json")
         .call()
     {
@@ -522,7 +522,7 @@ pub fn check_for_update() -> Result<Option<ReleaseInfo>, String> {
         Err(api_err) => {
             if let Ok(pages_resp) = agent
                 .get(WEBSITE_MANIFEST_URL)
-                .set("User-Agent", &format!("VoltPlus-Android/{installed_ver}"))
+                .set("User-Agent", &format!("LPLauncher-Android/{installed_ver}"))
                 .call()
                 && let Ok(val) = pages_resp.into_json::<Value>()
             {
@@ -587,7 +587,7 @@ fn run_check(auto_prompt: bool) {
                     set_status(UpdateStatus::Available(info));
                 }
                 Ok(None) => {
-                    log::info!("Volt Plus is up to date ({})", installed_version_name());
+                    log::info!("LP Launcher is up to date ({})", installed_version_name());
                     *LAST_INFO.lock().unwrap_or_else(|e| e.into_inner()) = None;
                     AUTO_PROMPT_ACTIVE.store(false, Ordering::Relaxed);
                     if !auto_prompt {
@@ -715,7 +715,7 @@ mod tests {
             "status": "ready",
             "tag_name": "v1.2",
             "version": "1.2",
-            "name": "Volt Launcher Plus 1.2",
+            "name": "LP Launcher 1.2",
             "notes": "Bug fixes",
             "assets": {
                 "arm64": { "filename": "Volt-Plus-arm64-v8a.apk", "size_bytes": 59_000_000 },

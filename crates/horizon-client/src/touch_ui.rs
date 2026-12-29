@@ -4034,14 +4034,14 @@ impl TouchUi {
                     font_sz,
                     [btn_x + 1.0, btn_y + 1.0, btn_w, btn_h],
                     v_sh,
-                    "V+",
+                    "LP",
                 );
                 ui.centered_fit(
                     Face::SemiBold,
                     font_sz,
                     [btn_x, btn_y, btn_w, btn_h],
                     v_fg,
-                    "V+",
+                    "LP",
                 );
             } else {
                 let rad = (14.0 * ov_scale).clamp(8.0, 24.0);
@@ -4087,7 +4087,7 @@ impl TouchUi {
                         },
                         bubble_alpha,
                     ),
-                    "V+",
+                    "LP",
                 );
             }
         }
@@ -4122,7 +4122,7 @@ impl TouchUi {
         ui.rounded(brand_x, brand_y + 2.0, 22.0, 22.0, 6.0, accent);
         ui.fill(brand_x + 2.0, brand_y + 2.0, 18.0, 1.0, accent_edge);
         ui.icon(Icon::HorizonLogo, brand_x + 4.0, brand_y + 6.0, 14.0, accent_fg);
-        ui.text(Face::SemiBold, 12.2, brand_x + 28.0, brand_y, text_c, "Volt+");
+        ui.text(Face::SemiBold, 12.2, brand_x + 28.0, brand_y, text_c, "LP");
         ui.text(Face::Regular, 9.2, brand_x + 28.0, brand_y + 15.0, muted_c, "Control Hub");
 
         // Quick Controls Studio Launch Pill in Sidebar
@@ -4150,7 +4150,7 @@ impl TouchUi {
             (Icon::Play, "Replay"),
             (Icon::Settings, "Overlay"),
             (Icon::Music, "Music"),
-            (Icon::Mods, "Volt+ Extras"),
+            (Icon::Mods, "LP Extras"),
         ];
         for (ti, (ic, lbl)) in tabs.iter().enumerate() {
             let active = self.hub_tab == ti as u8;
@@ -5518,7 +5518,7 @@ impl TouchUi {
                     cx,
                     body_y,
                     muted_c,
-                    "OVERLAY MENU (V+ BUTTON)",
+                    "OVERLAY MENU (LP BUTTON)",
                 );
                 let sz_y = body_y + 18.0;
                 ui.rounded(cx, sz_y, cw, 50.0, 11.0, card_bg);
@@ -5613,8 +5613,8 @@ impl TouchUi {
                 draw_toggle_row(
                     &mut ui,
                     body_y + 134.0,
-                    "Hide V+ Button Completely",
-                    "Hide the V+ trigger for this session (restores automatically on relaunch)",
+                    "Hide LP Button Completely",
+                    "Hide the LP trigger for this session (restores automatically on relaunch)",
                     Some(settings.overlay_hidden),
                     None,
                 );

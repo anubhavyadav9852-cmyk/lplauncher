@@ -2597,7 +2597,7 @@ fn build_builtin_capes() -> Vec<CapeItem> {
     let plain_specs: [(&str, [u8; 3], [u8; 3]); 4] = [
         ("Obsidian Crest", [26, 24, 38], [164, 112, 255]),
         ("Royal Gold", [36, 44, 92], [248, 202, 74]),
-        ("Volt Emerald", [16, 68, 56], [78, 242, 178]),
+        ("LP Emerald", [16, 68, 56], [78, 242, 178]),
         ("Glacier Wing", [42, 96, 148], [216, 242, 255]),
     ];
     for (title, bg, accent) in plain_specs {

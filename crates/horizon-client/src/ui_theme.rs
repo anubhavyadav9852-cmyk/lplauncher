@@ -447,12 +447,15 @@ static HORIZON_LOGO_RUNS: [(u8, u8, u8, u8, u8); 998] = [
 fn icon_hit(icon: Icon, u: f32, v: f32) -> bool {
     match icon {
         Icon::HorizonLogo => {
-            // Volt+ "V+" mark: bold V on the left, crisp + on the right.
-            let v_left = seg_dist(u, v, 0.14, 0.24, 0.34, 0.78) <= 0.085;
-            let v_right = seg_dist(u, v, 0.34, 0.78, 0.54, 0.24) <= 0.085;
-            let plus_h = seg_dist(u, v, 0.60, 0.50, 0.88, 0.50) <= 0.075;
-            let plus_v = seg_dist(u, v, 0.74, 0.36, 0.74, 0.64) <= 0.075;
-            v_left || v_right || plus_h || plus_v
+            // "LP" mark.
+            let line = |ax, ay, bx, by| seg_dist(u, v, ax, ay, bx, by) <= 0.07;
+            line(0.14, 0.24, 0.14, 0.76)
+                || line(0.14, 0.76, 0.40, 0.76)
+                || line(0.56, 0.24, 0.56, 0.76)
+                || line(0.56, 0.24, 0.80, 0.24)
+                || line(0.80, 0.24, 0.87, 0.38)
+                || line(0.87, 0.38, 0.80, 0.52)
+                || line(0.80, 0.52, 0.56, 0.52)
         }
         Icon::ChevronDown => {
             seg_dist(u, v, 0.24, 0.38, 0.50, 0.64) <= 0.075
@@ -3919,7 +3922,7 @@ fn wordmark(atlas: &HudAtlas, batch: &mut HudBatch) {
     ui.text(Face::SemiBold, mark_font, mark_tx, mark_ty, BOOT_TEXT, "V");
     ui.text(Face::SemiBold, mark_font, mark_tx + v_w, mark_ty, accent, "+");
 
-    ui.text_centered(Face::SemiBold, size, cx, top, BOOT_TEXT, "Volt+");
+    ui.text_centered(Face::SemiBold, size, cx, top, BOOT_TEXT, "LP");
     let sub_y = top + size * 1.45 + small * 0.6;
     ui.text_centered(
         Face::Mono,

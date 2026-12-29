@@ -2818,6 +2818,10 @@ impl ApplicationHandler for Launcher {
                     .is_some_and(|m| m.loading)
                 || self.anim.is_active()
                 || theme_animated
+                || (!low_ram
+                    && self.catalog.page == Page::Play
+                    && !horizon_client::ui_theme::motion::reduced_motion()
+                    && !horizon_client::ui_theme::motion::launcher_animations_disabled())
                 || self.wardrobe.is_animating()
                 || (self.catalog.page == Page::SkinOnline && self.skin_online.is_animating())
                 || self

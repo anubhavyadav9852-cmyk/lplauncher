@@ -30,7 +30,7 @@ RUST_ENGINE_ASSETS = {
 }
 # The user-provided intro is the only additional media allowed in a release APK.
 INTRO_ASSET = 'assets/intro.mp4'
-INTRO_SHA256 = '7917a156073ebf9b6534881764eb350e7b51f9929d61416d8d758868c722cccd'
+INTRO_SHA256 = '32d8945d8a95865bde4e58fffcee916ace0dbeba96d81bd02ffe4cacb214f048'
 PRIVATE_PARTS = {'accounts', 'accounts.json', 'session.json', 'session-file.json',
                  'control.json', 'servers.dat', 'level.dat', 'options.txt',
                  'android-launch.json', 'android-launcher.json', 'saves', 'profiles',
