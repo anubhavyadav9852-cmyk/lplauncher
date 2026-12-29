@@ -212,7 +212,7 @@ class VoltUiTests(unittest.TestCase):
         self.assertIn('fn stock_runtime_pending_for_display(', launcher_rs)
         self.assertIn('Action::ClearStockRuntime', launcher_pages)
         self.assertIn('Action::ConfirmCompatRuntime', launcher_pages)
-        self.assertIn('Return to Volt UI', launcher_pages)
+        self.assertIn('Return to LP UI', launcher_pages)
         self.assertIn('"stock-apk"', patch)
         self.assertIn('COMPAT_OPT_IN = "compat-opt-in"', native_mods)
         self.assertIn('VOLT_LIBRARY = "libsunrise_volt.so"', native_mods)
